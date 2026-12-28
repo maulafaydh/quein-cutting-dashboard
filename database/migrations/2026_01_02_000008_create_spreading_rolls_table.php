@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('spreading_rolls', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('lot_id')->constrained('spreading_lots')->cascadeOnDelete();
+            $table->string('roll_no');
+            $table->string('relax_started_at')->nullable();
+            $table->enum('result', ['Pass', 'Reject'])->nullable();
+            $table->text('note')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('spreading_rolls');
+    }
+};
